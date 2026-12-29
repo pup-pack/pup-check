@@ -11,10 +11,21 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.3.0] - 2026-12-29
+
 ### Changed
 
 - Updated with pup-up.
 - Updated to pup-core v0.4.0.
+
+### Fixed
+
+- Derive package structure checks from project metadata rather than the
+  presence of a `src/` directory.
+- Recognize explicitly declared Hatch wheel package paths.
+- Avoid false positives in mixed-language and documentation repositories.
 
 ---
 
@@ -115,8 +126,11 @@ for security findings.
 Informational/ignored and some suppressed are fine.
 
 ```shell
+$env:GITHUB_TOKEN = gh auth token
 uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
 uvx zizmor@latest .github/
+
+uvx pup-up@latest
 ```
 
 Always last. Get situated for release.
@@ -202,7 +216,8 @@ git push origin :refs/tags/vX.Z.Y
 
 ## Links
 
-[Unreleased]: https://github.com/pup-pack/pup-check/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/pup-pack/pup-check/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/pup-pack/pup-check/releases/tag/v0.3.0
 [0.2.0]: https://github.com/pup-pack/pup-check/releases/tag/v0.2.0
 [0.1.3]: https://github.com/pup-pack/pup-check/releases/tag/v0.1.3
 [0.1.2]: https://github.com/pup-pack/pup-check/releases/tag/v0.1.2

@@ -30,6 +30,10 @@ def test_check_command_passes_consistent_repository(
 name = "example-python-repo"
 version = "0.1.0"
 
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project.scripts]
 example-python-repo = "example_python_repo.cli:main"
 """.strip()
@@ -60,7 +64,7 @@ def test_check_command_fails_when_src_package_is_missing(
     tmp_path: Path,
     capsys: CaptureFixture[str],
 ) -> None:
-    """A src/ repository without a detectable package should fail."""
+    """A repository missing a declared package path should fail."""
     repo = tmp_path / "example-python-repo"
     repo.mkdir()
     (repo / ".git").mkdir()
@@ -71,6 +75,13 @@ def test_check_command_fails_when_src_package_is_missing(
 [project]
 name = "example-python-repo"
 version = "0.1.0"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/example_python_repo"]
 """.strip()
         + "\n",
         encoding="utf-8",
@@ -82,9 +93,9 @@ version = "0.1.0"
 
     assert exit_code == 1
     assert (
-        "FAIL  package structure: src/ exists but no Python package was detected"
-        in (captured.out)
-    )
+        "FAIL  package structure: declared Hatch wheel package path not found: "
+        "src/example_python_repo"
+    ) in captured.out
     assert "[pup-check] summary:" in captured.out
 
 

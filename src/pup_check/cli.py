@@ -35,8 +35,16 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help=(
             "Repository root to check. Defaults to the nearest parent "
-            "directory containing .git, or the current directory."
+            "directory containing .git, or the current directory. "
+            "With --recursive, specifies the directory in which to search "
+            "for Git repositories. Defaults to the current directory."
         ),
+    )
+
+    parser.add_argument(
+        "--recursive",
+        action="store_true",
+        help="Search for Git repositories and check each repository independently.",
     )
 
     return parser
@@ -56,6 +64,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     return check.run(
         root=args.root,
+        recursive=args.recursive,
     )
 
 

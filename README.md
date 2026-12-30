@@ -99,54 +99,31 @@ This release checks:
 - Python package structure is evaluated according to project metadata
 - modules referenced by `[project.scripts]` entry points exist
 
-## Developer Command Reference
+## Complementary Tools
 
-<details>
-<summary>Show command reference</summary>
+The [Scientific Python Development Guide](https://learn.scientific-python.org/development/)
+provides additional guidance for maintaining professional Python projects.
 
-### In a machine terminal
-
-Open a machine terminal where you want the project:
+For an independent review against its recommendations, run:
 
 ```shell
-git clone https://github.com/pup-pack/pup-check
+# show all checks
+uvx "sp-repo-review[cli]" .
 
-cd pup-check
-code .
+# show only failed checks, skipping those handled differently here
+uvx "sp-repo-review[cli]" . --show err --ignore "PY006,PY007,GH104,MY100,PC,SEC001"
 ```
 
-### In a VS Code terminal
+The skipped checks cover opinionated conventions used in pup-pack:
 
-```shell
-uv self update
-uv python pin 3.15
-uv python install
-uv lock --upgrade
-uv sync
+- `PY006`, `PC`: Git hooks are configured in `prek.toml`.
+- `PY007`: `sit.ps1` and `sit.sh` run the project tasks.
+- `GH104`: SBOM artifacts are named after their files.
+- `MY100`: `ty` runs with its default settings.
+- `SEC001`: `zizmor` runs during the release procedure.
 
-uvx prek install --force
-uvx prek update
-
-git add -A
-uvx prek run --all-files
-# repeat if changes were made
-uvx prek run --all-files
-
-# run locally to test
-uv run pup-check
-
-# types, tests, docs
-uv run ty check
-uv run python -m pytest
-uv run python -m zensical build
-
-# save progress
-git add -A
-git commit -m "update"
-git push -u origin main
-```
-
-</details>
+These checks complement `pup-check`.
+Some recommendations may not apply to every project.
 
 ## Annotations
 

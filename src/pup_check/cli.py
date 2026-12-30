@@ -12,7 +12,11 @@ uvx pup-check@latest
 
 import argparse
 from collections.abc import Sequence
+from importlib.metadata import version
 from pathlib import Path
+import sys
+
+from pup_core.base.errors import PupCoreError
 
 from pup_check.commands import check
 
@@ -29,6 +33,11 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
 
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {version('pup-check')}",
+    )
     parser.add_argument(
         "--root",
         type=Path,
@@ -62,10 +71,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    return check.run(
-        root=args.root,
-        recursive=args.recursive,
-    )
+    # WHY: A mistake such as a wrong path should give one clear line, not a traceback.
+    try:
+        return check.run(
+            root=args.root,
+            recursive=args.recursive,
+        )
+    except (PupCoreError, OSError, ValueError, RuntimeError) as exc:
+        print(f"[pup-check] ERROR: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

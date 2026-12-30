@@ -30,7 +30,7 @@ and reports detected problems.
 ## Check a Repository
 
 ```shell
-uvx pup-check
+uvx pup-check@latest
 ```
 
 A successful check returns exit code `0`.
@@ -40,8 +40,8 @@ detected problem.
 ## Check Repositories Recursively
 
 ```shell
-uvx pup-check --recursive
-uvx pup-check --root C:\Repos --recursive
+uvx pup-check@latest --recursive
+uvx pup-check@latest --root C:\Repos --recursive
 ```
 
 Recursive mode discovers Git repositories at arbitrary directory depths.
@@ -73,3 +73,5 @@ This release checks:
 ## See Also
 
 - [API](./api.md)
+- [Contributing](https://github.com/pup-pack/pup-check/blob/main/CONTRIBUTING.md)
+- [Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack)

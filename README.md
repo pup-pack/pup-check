@@ -23,6 +23,8 @@ width="110">
 
 > Opinionated professional Python repository self-consistency checker
 
+Part of the PUP Pack (Professional Upkeep of Projects).
+
 ## Purpose
 
 Professional Python repositories contain many declarations that should agree
@@ -50,10 +52,13 @@ and reports problems that should be reviewed.
 
 ```shell
 # check the current repository
-uvx pup-check
-
-# check using the latest published version
 uvx pup-check@latest
+
+# check a repository in another folder
+uvx pup-check@latest --root C:\Repos\my-project
+
+# show the version
+uvx pup-check@latest --version
 ```
 
 A successful check returns exit code `0`.
@@ -64,8 +69,8 @@ detected problem.
 ## Check Repositories Recursively
 
 ```shell
-uvx pup-check --recursive
-uvx pup-check --root C:\Repos --recursive
+uvx pup-check@latest --recursive
+uvx pup-check@latest --root C:\Repos --recursive
 ```
 
 Recursive mode discovers Git repositories at arbitrary directory depths.
@@ -119,13 +124,13 @@ uv python install
 uv lock --upgrade
 uv sync
 
-uv run pre-commit install
-uv run pre-commit autoupdate
+uvx prek install --force
+uvx prek update
 
 git add -A
-uv run pre-commit run --all-files
+uvx prek run --all-files
 # repeat if changes were made
-uv run pre-commit run --all-files
+uvx prek run --all-files
 
 # run locally to test
 uv run pup-check
@@ -143,18 +148,30 @@ git push -u origin main
 
 </details>
 
-## Documentation
-
-- [Documentation](https://pup-pack.github.io/pup-check/)
-
 ## Annotations
 
 [.annotations/annotations.md](https://github.com/pup-pack/pup-check/blob/main/.annotations/annotations.md)
+
+## Changelog
+
+[CHANGELOG.md](https://github.com/pup-pack/pup-check/blob/main/CHANGELOG.md)
 
 ## Citation
 
 [CITATION.cff](https://github.com/pup-pack/pup-check/blob/main/CITATION.cff)
 
+## Contributing
+
+[CONTRIBUTING.md](https://github.com/pup-pack/pup-check/blob/main/CONTRIBUTING.md)
+
+## Documentation
+
+[Documentation](https://pup-pack.github.io/pup-check/)
+
 ## License
 
 [MIT](https://github.com/pup-pack/pup-check/blob/main/LICENSE)
+
+## PUP Pack
+
+[Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack)

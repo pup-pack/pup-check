@@ -136,14 +136,16 @@ example-python-repo = "example_python_repo.cli:main"
     ) in captured.out
 
 
-def test_check_command_fails_without_pyproject(
+def test_check_command_fails_when_python_package_has_no_pyproject(
     tmp_path: Path,
     capsys: CaptureFixture[str],
 ) -> None:
-    """A repository without pyproject.toml should fail."""
+    """A src/ Python package without pyproject.toml should fail."""
     repo = tmp_path / "example-python-repo"
-    repo.mkdir()
+    package = repo / "src" / "example_python_repo"
+    package.mkdir(parents=True)
     (repo / ".git").mkdir()
+    (package / "__init__.py").write_text("", encoding="utf-8")
 
     exit_code = check.run(root=repo)
 
@@ -152,3 +154,24 @@ def test_check_command_fails_without_pyproject(
     assert exit_code == 1
     assert "FAIL  file pyproject.toml: missing" in captured.out
     assert "FAIL  pyproject.toml:" in captured.out
+
+
+def test_check_command_is_not_applicable_without_python_markers(
+    tmp_path: Path,
+    capsys: CaptureFixture[str],
+) -> None:
+    """A repository with only non-Python source should not fail."""
+    repo = tmp_path / "example-action-repo"
+    models = repo / "src" / "models"
+    models.mkdir(parents=True)
+    (repo / ".git").mkdir()
+    (repo / "action.yml").write_text("name: Example\n", encoding="utf-8")
+    (models / "example.als").write_text("", encoding="utf-8")
+
+    exit_code = check.run(root=repo)
+
+    captured = capsys.readouterr()
+
+    assert exit_code == 0
+    assert "[pup-check] NOT APPLICABLE: no Python project markers" in captured.out
+    assert "FAIL" not in captured.out

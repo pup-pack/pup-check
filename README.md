@@ -66,6 +66,10 @@ A successful check returns exit code `0`.
 A failed consistency check returns a nonzero exit code and reports the
 detected problem.
 
+Python consistency checks apply to repositories with `pyproject.toml`
+or a `src/` folder containing a Python package (`__init__.py`).
+Other repositories are reported as not applicable and return exit code `0`.
+
 ## Check Repositories Recursively
 
 ```shell
@@ -76,9 +80,7 @@ uvx pup-check@latest --root C:\Repos --recursive
 Recursive mode discovers Git repositories at arbitrary directory depths.
 Repositories are checked independently in deterministic order.
 
-Python consistency checks apply to repositories with `pyproject.toml`
-or a detectable `src/` Python package.
-Other repositories are reported as not applicable.
+The same applicability rule is used for each repository.
 
 Discovery stops at repository boundaries and does not follow symbolic links
 or directory junctions.

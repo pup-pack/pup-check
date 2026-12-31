@@ -12,6 +12,11 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Changed
+
+- Report a single repository without Python project markers as not applicable
+  instead of failed, matching `--recursive`.
+
 ---
 
 ## [0.4.0] - 2026-12-30

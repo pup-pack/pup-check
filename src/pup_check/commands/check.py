@@ -17,6 +17,8 @@ from pup_check.write_terminal import print_check_results
 
 __all__ = ["run"]
 
+_NOT_APPLICABLE = "[pup-check] NOT APPLICABLE: no Python project markers"
+
 
 def run(
     *,
@@ -34,11 +36,19 @@ def run(
     Returns:
         Process exit code. Zero means all applicable checks passed
         and no inspection or discovery errors occurred.
+        A single repository that is not a Python project also returns zero.
     """
     if recursive:
         return _check_recursive(root if root is not None else Path.cwd())
 
     repository = detect_repository(root)
+
+    # WHY: Use the same rule as recursive mode so both modes agree.
+    if not _is_applicable(repository):
+        print(f"[pup-check] repository: {repository.root}")
+        print(_NOT_APPLICABLE)
+        return 0
+
     results = _evaluate_repository(repository)
     print_check_results(repository, results)
 
@@ -99,7 +109,7 @@ def _check_recursive(root: Path) -> int:
             repository = detect_repository(discovered.root)
 
             if not _is_applicable(repository):
-                print("[pup-check] NOT APPLICABLE: no Python project markers")
+                print(_NOT_APPLICABLE)
                 not_applicable += 1
                 continue
 

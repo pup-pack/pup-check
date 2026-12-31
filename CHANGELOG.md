@@ -12,6 +12,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.5.0] - 2026-12-31
+
 ### Changed
 
 - Report a single repository without Python project markers as not applicable
@@ -157,36 +161,13 @@ Informational/ignored and some suppressed are fine.
 ```shell
 $env:GITHUB_TOKEN = gh auth token
 uvx pup-up@latest --write
-uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
-uvx zizmor@latest .github/
-```
+uvx pup-sit@latest
 
-Always last. Get situated for release.
-If Mac/linux, use `bash sit.sh`.
-
-```shell
-./sit.ps1
-uvx cffconvert --validate
-uvx --with packaging validate-pyproject pyproject.toml
-uvx pup-check@latest
-```
-
-Recommended. Check docs. CTRL+c to quit.
-
-```shell
-uv run python -m zensical serve
-```
-
-Required. Verify build.
-
-```shell
-uv run python -c "import shutil; from pathlib import Path; shutil.rmtree(Path('dist'), ignore_errors=True)"
-
-uv build
-uvx twine check dist/*
+# check docs; CTRL+C to quit
+# uv run python -m zensical serve
 
 # run the built package
-uvx --from (Get-Item dist/*.whl).FullName pup-check --version
+uvx --from (Get-Item dist/*.whl).FullName PACKAGE --version
 ```
 
 ### Task 3. Commit, push, tag
@@ -264,7 +245,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/pup-pack/pup-check/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/pup-pack/pup-check/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/pup-pack/pup-check/releases/tag/v0.5.0
 [0.4.0]: https://github.com/pup-pack/pup-check/releases/tag/v0.4.0
 [0.3.0]: https://github.com/pup-pack/pup-check/releases/tag/v0.3.0
 [0.1.3]: https://github.com/pup-pack/pup-check/releases/tag/v0.1.3

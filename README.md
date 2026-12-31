@@ -119,7 +119,7 @@ uvx "sp-repo-review[cli]" . --show err --ignore "PY006,PY007,GH104,MY100,PC,SEC0
 The skipped checks cover opinionated conventions used in pup-pack:
 
 - `PY006`, `PC`: Git hooks are configured in `prek.toml`.
-- `PY007`: `sit.ps1` and `sit.sh` run the project tasks.
+- `PY007`: `pup-sit` runs the project tasks.
 - `GH104`: SBOM artifacts are named after their files.
 - `MY100`: `ty` runs with its default settings.
 - `SEC001`: `zizmor` runs during the release procedure.

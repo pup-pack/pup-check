@@ -4,6 +4,8 @@ SHARED STANDARD: DO NOT EDIT WITHOUT EXPLICIT AUTHORIZATION
 SOURCE: https://github.com/pup-pack/templates
 ============================================================
 CONTRIBUTING.md (ALL-PY-SRC-REPOS)
+REQ: To keep local changes, add CUSTOM to the line above.
+     pup-up will then skip updates to this file.
 ============================================================
 -->
 

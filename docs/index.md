@@ -74,4 +74,8 @@ This release checks:
 
 - [API](./api.md)
 - [Contributing](https://github.com/pup-pack/pup-check/blob/main/CONTRIBUTING.md)
-- [Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack)
+
+## PUP Pack
+
+This command-line tool is part of the
+[Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack).
